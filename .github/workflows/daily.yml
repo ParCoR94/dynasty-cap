@@ -1,0 +1,70 @@
+name: Mise à jour quotidienne
+
+on:
+  schedule:
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "contrats.csv"
+      - "corrections_site*.csv"
+      - "penalites.csv"
+      - "overrides.json"
+      - "index.html"
+      - "guide.html"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mise-a-jour
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Récupérer les données Fantrax et les contrats
+        env:
+          FANTRAX_API_KEY: ${{ secrets.FANTRAX_API_KEY }}
+        run: |
+          python fantrax_inspect_dynasty.py
+          python fetch_names_and_contracts.py
+      - name: Générer les données du site
+        run: python build_data.py
+      - name: Enregistrer les changements
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Mise à jour $(date -u +%F)"
+          git push
+
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Préparer le site
+        run: |
+          mkdir _site
+          cp index.html guide.html data.js _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
