@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynasty Cap Tracker</title>
+<style>
+:root{--bg:#080c14;--s1:#0f1626;--s2:#141d31;--line:#1c2740;--txt:#e8edf6;--mut:#8794ab;--acc:#4f8cff;--acc2:#8b5cf6;--ok:#3ddc97;--bad:#ff6b6b;--warn:#f5b942;--card:var(--s1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 500px at 50% -200px,#16213b,transparent),var(--bg);color:var(--txt);font:14px/1.5 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:12px 24px;background:rgba(8,12,20,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+h1{font-size:17px;margin:0;display:flex;align-items:center;gap:10px;letter-spacing:.2px}
+.logo{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 4px 14px #4f8cff55}
+h2{font-size:15px;margin:34px 0 12px;letter-spacing:.3px}
+main{max-width:1180px;margin:0 auto;padding:22px 24px 70px}
+.ctl{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;color:var(--mut)}
+.ctl label{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:13px}
+select,button{background:var(--s2);color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:7px 11px;font:inherit;transition:border-color .15s,background .15s}
+select:hover,button:hover{border-color:var(--acc)}button{cursor:pointer}
+button:hover{background:#1a2640}
+input[type=checkbox]{accent-color:var(--acc);width:15px;height:15px}
+#team{font-weight:600;min-width:150px}
+.help{color:#9db8ff;text-decoration:none;font-size:13px;border:1px solid var(--line);border-radius:9px;padding:6px 11px;background:var(--s2)}
+.help:hover{border-color:var(--acc)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.card{background:linear-gradient(180deg,var(--s2),var(--s1));border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,var(--acc),var(--acc2));opacity:.7}
+.card .l{color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.7px}
+.card .v{font-size:24px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.mut{color:var(--mut)}
+.bar{height:8px;border-radius:99px;background:var(--s2);border:1px solid var(--line);margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ok),#7be3b8)}
+.bar i.near{background:linear-gradient(90deg,var(--warn),#ffd57e)}.bar i.over{background:linear-gradient(90deg,var(--bad),#ff9a9a)}
+.barl{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin-top:6px}
+.opts{margin:16px 0 4px;color:var(--mut);display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;font-size:13px}
+.opts label{display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--txt)}
+.banner{background:linear-gradient(90deg,#1a2744,#171f36);border:1px solid var(--acc);border-radius:12px;padding:10px 14px;margin:14px 0;font-size:13px}
+.scroll{border:1px solid var(--line);border-radius:14px;background:var(--s1);margin-top:16px}
+table{border-collapse:separate;border-spacing:0;width:100%}
+table.roster{table-layout:fixed;min-width:1000px}
+.c-name{width:21%}.c-pos{width:56px}.c-nhl{width:64px}.c-yr{width:11.2%}.c-exp{width:112px}.c-act{width:96px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid #162038;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+th{color:var(--mut);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;background:#111a2e;position:sticky;top:61px;z-index:4}
+thead th:first-child{border-top-left-radius:13px}thead th:last-child{border-top-right-radius:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.s:first-of-type{font-weight:600}
+tbody tr:not(.sechead):not(.foot):hover td{background:#131d33}
+tr.moved td{background:#18284a!important}
+tr.sechead td{background:#0c1322;padding:0;border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
+.sh{display:flex;align-items:center;gap:10px;padding:11px 14px;font-weight:700;font-size:14px}
+.sh .dot{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px currentColor}
+.sh .cnt{background:var(--s2);border:1px solid var(--line);border-radius:99px;padding:0 9px;font-size:12px;color:var(--mut);font-weight:600}
+.sh .stot{margin-left:auto;color:var(--mut);font-weight:600;font-variant-numeric:tabular-nums}
+.sec-ACTIVE .dot{background:var(--ok);color:var(--ok)}.sec-RESERVE .dot{background:var(--acc);color:var(--acc)}
+.sec-INJURED_RESERVE .dot{background:var(--bad);color:var(--bad)}.sec-MINORS .dot{background:var(--acc2);color:var(--acc2)}.sec-DROP .dot{background:var(--warn);color:var(--warn)}
+tr.foot td{background:#0e1628;font-weight:700;color:var(--mut);border-bottom:0}
+tr.foot td.n{color:var(--txt)}
+.pos{display:inline-block;min-width:26px;text-align:center;border-radius:7px;padding:1px 7px;font-size:12px;font-weight:700}
+.p-F{background:#1d3157;color:#8db6ff}.p-D{background:#183d34;color:#6fe3b3}.p-G{background:#4a3a14;color:#ffd27a}
+.tag{font-size:10.5px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);margin-left:6px;font-weight:700;letter-spacing:.3px}
+.tag.b{margin:0;padding:2px 11px;font-size:11px}
+.UFA{color:var(--warn);background:#f5b9421a;border-color:#f5b94266}.RFA{color:#7fb0ff;background:#4f8cff1a;border-color:#4f8cff66}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.picks .card div{padding:2px 0}
+.note{color:var(--mut);font-size:12px;margin-top:10px}
+.sec h3{margin:22px 0 0;font-size:14px;display:flex;justify-content:space-between}
+.modal{position:fixed;inset:0;background:#000b;backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:30}
+.box{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:22px;width:min(580px,94vw);max-height:92vh;overflow:auto;box-shadow:0 20px 60px #000a}
+.box h3{margin:0 0 6px}.box h4{margin:16px 0 8px;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.box label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:4px}
+.box input,.box select{background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}
+.box .chk{flex-direction:row;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:var(--txt)}
+.btns{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+#b_save{background:linear-gradient(135deg,var(--acc),var(--acc2));border:0;font-weight:700}
+@media(max-width:1060px){.scroll{overflow-x:auto}th{position:static}}
+.msec{margin-top:18px}
+.msec .sh{background:#0c1322;border:1px solid var(--line);border-radius:12px 12px 0 0}
+.pc{background:var(--s1);border:1px solid var(--line);border-top:0;padding:10px 12px}
+.pc:last-child{border-radius:0 0 12px 12px}
+.pc.moved{background:#18284a}
+.pc1{display:flex;align-items:center;gap:8px}
+.pname{font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pnhl{color:var(--mut);font-size:12px;font-weight:700}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:8px}
+.sc{background:var(--s2);border-radius:8px;padding:4px 2px;text-align:center;min-height:43px}
+.sc i{display:block;font-style:normal;color:var(--mut);font-size:10px}
+.sc span{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.sc .tag.b{padding:0 6px;margin:0;font-size:10px}
+.pexp{margin-top:6px;font-size:12px;color:var(--mut)}
+.pact{display:flex;gap:8px;margin-top:8px}.pact select{flex:1}
+.ptot{background:#0e1628}.ptot .pc1{color:var(--mut);font-size:12px;font-weight:700}.ptot .sc{background:#131d33}
+@media(max-width:720px){
+ main{padding:14px 12px 60px}
+ header{position:static;padding:10px 12px;gap:8px}
+ h1{font-size:16px}
+ .ctl{width:100%;gap:8px 14px}
+ #team{flex:1;min-width:0}
+ .cards{grid-template-columns:repeat(2,1fr);gap:8px}
+ .card{padding:10px 12px}.card .v{font-size:19px}
+ .cards .card:last-child:nth-child(odd){grid-column:1/-1}
+ .scroll{overflow-x:auto}
+ #proj{min-width:520px;font-size:13px}
+ #proj td:first-child,#proj th:first-child{position:sticky;left:0;background:#111a2e;z-index:2}
+ #proj td:first-child{width:104px;max-width:104px;white-space:normal;line-height:1.25;font-size:12px;box-shadow:6px 0 8px -6px #000a}
+ #proj td,#proj th{padding:8px 8px;font-size:12.5px}
+ th,td{padding:8px 9px}
+ .modal{align-items:flex-end}
+ .box{width:100vw;max-height:94vh;border-radius:18px 18px 0 0;padding:18px 16px}
+ .grid{grid-template-columns:1fr}
+ input,select{font-size:16px}
+ button,select{min-height:40px}
+ .picks{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="logo">🏒</span><span id="lg"></span></h1>
+  <div class="ctl">
+    <select id="team"></select>
+    <label>Trier par <select id="sort"><option value="pos">Position</option><option value="salary">Salaire</option><option value="name">Nom</option><option value="years">Années de contrat</option></select></label>
+    <label><input type="checkbox" id="gm"> Mode Armchair GM</label>
+    <label><input type="checkbox" id="ed"> Mode édition des contrats</label>
+    <a class="help" href="guide.html">📘 Guide des DG</a>
+    <button id="reset" hidden>Réinitialiser</button>
+  </div>
+</header>
+<main>
+  <div id="newbanner"></div>
+  <div id="edbar"></div>
+  <section class="cards" id="cards"></section>
+  <div id="capbar"></div>
+  <div class="opts" id="opts"></div>
+  <div id="gmnote"></div>
+  <div id="sections"></div>
+  <div id="pens"></div>
+  <h2>Projection salariale (5 saisons)</h2>
+  <div class="scroll"><table id="proj"></table></div>
+  <p class="note" id="pnote"></p>
+  <h2>Choix au repêchage détenus</h2>
+  <div class="picks" id="picks"></div>
+</main>
+<div id="modal"></div>
+<script src="data.js"></script>
+<script>
+const D = window.DATA, START = D.league.seasonYear;
+const SECTIONS = [["ACTIVE","Actif"],["RESERVE","Banc"],["INJURED_RESERVE","Blessés (IR)"],["MINORS","Club-école"]];
+const counted = {ACTIVE:true, RESERVE:false, INJURED_RESERVE:false, MINORS:false}; // règle déduite : seuls les Actifs comptent
+const ST_KEY = "dynastyEdits_v1";
+let edits = {}; try { edits = JSON.parse(localStorage.getItem(ST_KEY) || "{}"); } catch(e) {}
+const persist = () => { try { localStorage.setItem(ST_KEY, JSON.stringify(edits)); } catch(e) {} };
+let edit = false;
+const MQ = window.matchMedia ? window.matchMedia("(max-width: 720px)") : {matches: false};
+if (MQ.addEventListener) MQ.addEventListener("change", () => render());
+const ORIG = {};
+D.teams.forEach(t => t.players.forEach(p => ORIG[p.id] = {c: p.c ? JSON.parse(JSON.stringify(p.c)) : null, new: !!p.new}));
+const clone = o => o ? JSON.parse(JSON.stringify(o)) : null;
+function effective(orig, e){
+  let c = clone(orig);
+  if (e.af) { c = c || {term: null, type: "manuel"}; c.end = +e.af; }
+  if (c && e.as) c.exp = e.as;
+  if (c && e.am) c.amt = +e.am;
+  if (c && e.nf) c.nxt = {end: +e.nf, exp: e.ns || null, amt: e.nm ? +e.nm : null};
+  return c;
+}
+const sig = c => JSON.stringify(c ? [c.end, c.exp || null, c.amt || null, c.nxt ? [c.nxt.end, c.nxt.exp || null, c.nxt.amt || null] : null] : null);
+function applyEdits(){
+  D.teams.forEach(t => t.players.forEach(p => {
+    const o = ORIG[p.id], e = edits[p.id];
+    p.c = e ? effective(o.c, e) : clone(o.c);
+    p.new = o.new && !(e && e.ok);
+  }));
+}
+Object.keys(edits).forEach(id => { const o = ORIG[id], e = edits[id];   // modifications déjà intégrées par build_data : on les retire
+  if (!o || (sig(effective(o.c, e)) === sig(o.c) && !(e.ok && o.new))) delete edits[id]; });
+persist(); applyEdits();
+let teamId = D.teams[0].id, ov = {}, gm = false, sortBy = "pos";
+const POS_ORDER = {F:0, D:1, G:2};
+const SORTERS = {
+  pos:    (a,b) => (POS_ORDER[a.pos] - POS_ORDER[b.pos]) || (b.salary - a.salary),
+  salary: (a,b) => b.salary - a.salary,
+  name:   (a,b) => a.name.localeCompare(b.name, "fr"),
+  years:  (a,b) => ((b.c ? b.c.end : 0) - (a.c ? a.c.end : 0)) || (b.salary - a.salary)
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const M = n => (n < 0 ? "-" : "") + "$" + (Math.abs(n)/1e6).toFixed(2) + "M";
+const M0 = n => "$" + Math.round(n).toLocaleString("en-US");
+const fend = p => p.c ? (p.c.nxt ? p.c.nxt.end : p.c.end) : null;
+const fexp = p => p.c ? (p.c.nxt ? p.c.nxt.exp : p.c.exp) : null;
+const covers = (p,i) => i === 0 || (p.c && fend(p) >= START + i + 1);
+const sal = (p,i) => {
+  if (i === 0 || !p.c) return p.salary;
+  if (p.c.nxt && START + i >= p.c.end) return p.c.nxt.amt || p.salary;
+  return p.c.amt || p.c.fs || p.salary;
+};
+const season = Y => Y + "-" + String(Y+1).slice(2);
+
+function contractText(p){
+  if(!p.c) return '<span class="mut">Non disponible</span>';
+  const left = p.c.end - START;
+  const tag = p.c.exp ? `<span class="tag ${p.c.exp}">${p.c.exp}</span>` : "";
+  return `${left} an${left>1?"s":""} (jusqu'en ${season(p.c.end-1)})${tag}`;
+}
+
+function exportCsv(){
+  const head = ["id","joueur","equipe","actuel_montant","actuel_fin","actuel_statut","avenir_montant","avenir_fin","avenir_statut","verifie"];
+  const rows = [head];
+  Object.entries(edits).forEach(([id,e]) => {
+    const t = D.teams.find(t => t.players.some(p => p.id === id)), p = t.players.find(p => p.id === id);
+    rows.push([id, p.name, t.name, e.am, e.af, e.as, e.nm, e.nf, e.ns, e.ok ? "oui" : ""]);
+  });
+  return "\ufeff" + rows.map(r => r.map(x => '"' + String(x ?? "").replace(/"/g, '""') + '"').join(",")).join("\r\n");
+}
+function openEdit(id){
+  const t = D.teams.find(t => t.players.some(p => p.id === id)), p = t.players.find(p => p.id === id);
+  const c = p.c || {}, n = c.nxt || {}, o = ORIG[id].c || {};
+  const defAm = o.amt || o.fs || p.salary;
+  const f = (k,l,v) => `<label>${l}<input id="f_${k}" value="${v ?? ""}" inputmode="numeric"></label>`;
+  const st = (k,v) => `<label>Statut à l'expiration<select id="f_${k}"><option value="">—</option>${["UFA","RFA"].map(x => `<option ${v === x ? "selected" : ""}>${x}</option>`).join("")}</select></label>`;
+  $("modal").innerHTML = `<div class="modal"><div class="box"><h3>${esc(p.name)} <span class="mut">${p.pos} · ${p.nhl} · ${esc(t.name)}</span></h3>
+    <p class="note">Salaire de cette saison (Fantrax) : ${M0(p.salary)}. L'année d'expiration est celle où la dernière saison se termine (2028 = dernière saison 2027-28).</p>
+    <h4>Contrat actuel</h4><div class="grid">${f("am","Montant ($)", c.amt || c.fs || p.salary)}${f("af","Année d'expiration", c.end)}${st("as", c.exp)}</div>
+    <h4>Contrat à venir (prolongation)</h4><div class="grid">${f("nm","Montant ($)", n.amt)}${f("nf","Année d'expiration", n.end)}${st("ns", n.exp)}</div>
+    <label class="chk"><input type="checkbox" id="f_ok" ${p.new ? "" : "checked"}> Contrat vérifié</label>
+    <p class="bad" id="f_err"></p>
+    <div class="btns"><button id="b_save">Enregistrer</button><button id="b_rev">Rétablir l'original</button><button id="b_x">Annuler</button></div></div></div>`;
+  const close = () => { $("modal").innerHTML = ""; };
+  $("b_x").onclick = close;
+  $("b_rev").onclick = () => { delete edits[id]; applyEdits(); persist(); close(); render(); };
+  $("b_save").onclick = () => {
+    const v = k => $("f_" + k).value.replace(/\D/g, ""), s = k => $("f_" + k).value;
+    const e = {am: v("am"), af: v("af"), as: s("as"), nm: v("nm"), nf: v("nf"), ns: s("ns"), ok: $("f_ok").checked && ORIG[id].new};
+    if (+e.am === defAm) e.am = "";
+    if (o.end && +e.af === o.end) e.af = "";
+    if (o.exp && e.as === o.exp) e.as = "";
+    const endNow = +e.af || o.end || 0, bad = (m) => m && (m < 500000 || m > 30000000);
+    let err = "";
+    if (e.af && (+e.af <= START || +e.af > 2045)) err = "Année d'expiration invalide (ex. 2028).";
+    else if (e.nf && +e.nf <= endNow) err = "Le contrat à venir doit expirer après le contrat actuel.";
+    else if (e.nf && !endNow) err = "Indique d'abord l'expiration du contrat actuel.";
+    else if (bad(+e.am) || bad(+e.nm)) err = "Montant invalide (entre 500 000 et 30 000 000).";
+    if (err) { $("f_err").textContent = err; return; }
+    edits[id] = e;
+    if (sig(effective(ORIG[id].c, e)) === sig(ORIG[id].c) && !e.ok) delete edits[id];
+    applyEdits(); persist(); close(); render();
+  };
+}
+function render(){
+  const nEd = Object.keys(edits).length;
+  $("edbar").innerHTML = nEd ? `<div class="banner">✏️ ${nEd} modification(s) enregistrée(s) dans ce navigateur, pas encore intégrée(s) au site. <button id="dl">Télécharger corrections_site.csv</button> <button id="clr">Tout effacer</button></div>` : "";
+  const np = D.teams.flatMap(t => t.players.filter(p => p.new).map(p => ({name: p.name, team: t.name})));
+  $("newbanner").innerHTML = np.length ? `<div class="banner" style="border-color:var(--warn)">⚠️ ${np.length} joueur(s) ajouté(s) à la ligue à réviser : ${np.slice(0,15).map(x => esc(x.name) + " (" + esc(x.team) + ")").join(", ")}${np.length > 15 ? ` … +${np.length-15}` : ""}</div>` : "";
+  const t = D.teams.find(x => x.id === teamId), cap = D.league.caps[0].cap;
+  const ps = t.players.map(p => ({...p, st: ov[p.id] || p.status}));
+  const inCap = p => counted[p.st];
+  const sum = a => a.reduce((s,p) => s + p.salary, 0);
+  const rule = D.dropRule || {threshold: 3000000, rate: 0.8};
+  const penOf = p => p.salary > rule.threshold ? Math.round(p.salary * rule.rate) : 0;
+  const realPen = (D.penalties || {})[teamId] || [];
+  const realPenTotal = realPen.reduce((a,x) => a + x.pen, 0);
+  const dropped = ps.filter(p => p.st === "DROP");
+  const simPen = dropped.reduce((a,p) => a + penOf(p), 0);
+  const penTotal = realPenTotal + simPen;
+  const payroll = sum(ps.filter(inCap)) + penTotal;
+  const basePay = sum(t.players.filter(p => counted[p.status])) + realPenTotal;
+  const space = cap - payroll;
+  const nActive = ps.filter(p => p.st === "ACTIVE").length;
+  const moved = Object.keys(ov).length;
+
+  $("cards").innerHTML = [
+    ["Masse salariale", M(payroll), ""],
+    ["Plafond", M(cap), ""],
+    ["Espace libre", M(space), space >= 0 ? "ok" : "bad"],
+    ...(penTotal ? [["Pénalités de drop", M(penTotal), "warn"]] : []),
+    ["Joueurs sous contrat", `${ps.length - dropped.length} / ${D.league.maxTotal}`, ps.length - dropped.length > D.league.maxTotal ? "bad" : ""],
+    ["Actifs", `${nActive} / ${D.league.maxActive}`, nActive > D.league.maxActive ? "bad" : ""]
+  ].map(([l,v,c]) => `<div class="card"><div class="l">${l}</div><div class="v ${c}">${v}</div></div>`).join("");
+
+  const pct = Math.max(0, Math.min(100, payroll / cap * 100));
+  $("capbar").innerHTML = `<div class="bar"><i style="width:${pct}%" class="${payroll > cap ? "over" : pct > 95 ? "near" : ""}"></i></div><div class="barl"><span>${(payroll / cap * 100).toFixed(1)} % du plafond utilisé</span><span>${M(payroll)} / ${M(cap)}</span></div>`;
+  $("gmnote").innerHTML = gm
+    ? `<div class="banner">Mode Armchair GM : changements temporaires (rien n'est sauvegardé). ${moved ? `${moved} joueur(s) déplacé(s)${dropped.length ? ` (dont ${dropped.length} drop(s) : pénalité ${M(simPen)})` : ""}, impact sur le plafond : <b class="${payroll-basePay<=0?"ok":"bad"}">${payroll-basePay>=0?"+":""}${M(payroll-basePay)}</b>.` : "Change le statut d'un joueur avec le menu à droite de sa ligne."}</div>` : "";
+
+  const SECS = SECTIONS.concat(dropped.length ? [["DROP","Droppés (simulation)"]] : []);
+  const OPTS = SECTIONS.concat([["DROP","Droper (simulation)"]]);
+  const NCOL = 9 + (edit ? 1 : 0) + (gm ? 1 : 0);
+  const badge = p => `<span class="tag b ${fexp(p)||""}">${fexp(p)||"?"}</span>`;
+  const cell = (p,i) => {
+    const Y = START + i;
+    if(!p.c) return i === 0 ? M0(p.salary) : "";
+    if(fend(p) >= Y + 1) return M0(sal(p,i));
+    if(fend(p) === Y) return badge(p);
+    return "";
+  };
+  const colgroup = `<colgroup><col class="c-name"><col class="c-pos"><col class="c-nhl">${[0,1,2,3,4].map(() => '<col class="c-yr">').join("")}<col class="c-exp">${edit ? '<col class="c-act">' : ""}${gm ? '<col class="c-act">' : ""}</colgroup>`;
+  const thead = `<thead><tr><th>Joueur</th><th>Pos</th><th>LNH</th>${[0,1,2,3,4].map(i => `<th class="n">${season(START+i)}</th>`).join("")}<th>Expiration</th>${edit ? "<th></th>" : ""}${gm ? "<th>Déplacer</th>" : ""}</tr></thead>`;
+  const bodies = SECS.map(([key,label]) => {
+    const rows = ps.filter(p => p.st === key).sort(SORTERS[sortBy]);
+    const body = rows.map(p => `<tr class="${ov[p.id] ? "moved" : ""}">
+      <td title="${esc(p.name)}">${esc(p.name)}${edits[p.id] ? ' <span class="tag">modifié</span>' : ""}${p.new ? ' <span class="tag" style="color:var(--warn);border-color:var(--warn)">NOUVEAU</span>' : ""}${p.c ? "" : ' <span class="tag mut" title="Contrat LNH non trouvé : salaire Fantrax compté cette saison seulement">?</span>'}</td>
+      <td><span class="pos p-${p.pos}">${p.pos}</span></td><td>${p.nhl}</td>
+      ${[0,1,2,3,4].map(i => `<td class="n s">${cell(p,i)}</td>`).join("")}
+      <td>${p.c && fend(p) >= START + 5 ? badge(p) + " " + fend(p) : ""}</td>
+      ${edit ? `<td><button data-ed="${p.id}">✎</button></td>` : ""}
+      ${gm ? `<td><select data-id="${p.id}">${OPTS.map(([k,l]) => `<option value="${k}" ${k===p.st?"selected":""}>${l}</option>`).join("")}</select></td>` : ""}
+    </tr>`).join("") || `<tr><td colspan="${NCOL}" class="mut">Aucun joueur</td></tr>`;
+    const foot = rows.length ? `<tr class="foot"><td colspan="3">Total · ${label}</td>${[0,1,2,3,4].map(i => `<td class="n">${M(rows.filter(p => covers(p,i)).reduce((a,p) => a + sal(p,i), 0))}</td>`).join("")}<td colspan="${1 + (edit?1:0) + (gm?1:0)}"></td></tr>` : "";
+    return `<tbody class="sec-${key}"><tr class="sechead"><td colspan="${NCOL}"><div class="sh"><span class="dot"></span>${label}<span class="cnt">${rows.length}</span><span class="stot">${key === "DROP" ? `pénalité ${M(simPen)} · ` : ""}${M(sum(rows))}</span></div></td></tr>${body}${foot}</tbody>`;
+  });
+  const short = n => "$" + (n / 1e6).toFixed(2).replace(/\.?0+$/, "") + "M";
+  const cellM = (p,i) => {
+    const Y = START + i;
+    if (!p.c) return i === 0 ? short(p.salary) : "";
+    if (fend(p) >= Y + 1) return short(sal(p,i));
+    if (fend(p) === Y) return badge(p);
+    return "";
+  };
+  const strip = f => `<div class="strip">${[0,1,2,3,4].map(i => `<div class="sc"><i>${season(START+i).slice(2)}</i><span>${f(i)}</span></div>`).join("")}</div>`;
+  const mobileHtml = SECS.map(([key,label]) => {
+    const rows = ps.filter(p => p.st === key).sort(SORTERS[sortBy]);
+    const cards = rows.map(p => `<div class="pc ${ov[p.id] ? "moved" : ""}">
+      <div class="pc1"><span class="pos p-${p.pos}">${p.pos}</span><span class="pname">${esc(p.name)}</span>${edits[p.id] ? '<span class="tag">modifié</span>' : ""}${p.new ? '<span class="tag" style="color:var(--warn);border-color:var(--warn)">NOUVEAU</span>' : ""}${p.c ? "" : '<span class="tag mut">?</span>'}<span class="pnhl">${p.nhl}</span></div>
+      ${strip(i => cellM(p,i))}
+      ${p.c && fend(p) >= START + 5 ? `<div class="pexp">Expire ${badge(p)} ${fend(p)}</div>` : ""}
+      ${edit || gm ? `<div class="pact">${edit ? `<button data-ed="${p.id}">✎ Modifier</button>` : ""}${gm ? `<select data-id="${p.id}">${OPTS.map(([k,l]) => `<option value="${k}" ${k===p.st?"selected":""}>${l}</option>`).join("")}</select>` : ""}</div>` : ""}
+    </div>`).join("") || '<div class="pc mut">Aucun joueur</div>';
+    const tot = rows.length ? `<div class="pc ptot"><div class="pc1">Total ${label}</div>${strip(i => short(rows.filter(p => covers(p,i)).reduce((a,p) => a + sal(p,i), 0)))}</div>` : "";
+    return `<section class="msec sec-${key}"><div class="sh"><span class="dot"></span>${label}<span class="cnt">${rows.length}</span><span class="stot">${key === "DROP" ? `pénalité ${M(simPen)} · ` : ""}${M(sum(rows))}</span></div>${cards}${tot}</section>`;
+  }).join("");
+  $("sections").innerHTML = MQ.matches ? mobileHtml : `<div class="scroll"><table class="roster">${colgroup}${thead}${bodies.join("")}</table></div>`;
+
+  $("pens").innerHTML = realPen.length ? `<div class="sec"><h3><span>Pénalités de drop (saison en cours)</span><span class="mut">${M(realPenTotal)}</span></h3>
+    <div class="scroll"><table><tr><th>Joueur</th><th>Date</th><th class="n">Salaire</th><th class="n">Pénalité (80 %)</th></tr>
+    ${realPen.map(x => `<tr><td>${esc(x.name)}</td><td>${esc(x.date)}</td><td class="n">${M0(x.salary)}</td><td class="n">${M0(x.pen)}</td></tr>`).join("")}
+    <tr class="foot"><td>Total</td><td></td><td></td><td class="n">${M0(realPenTotal)}</td></tr></table></div></div>` : "";
+  const caps = D.league.caps;
+  const cols = [0,1,2,3,4].map(i => {
+    const Y = START + i, cur = ps.filter(inCap).filter(p => covers(p,i));
+    const exp = cur.filter(p => p.c && fend(p) === Y + 1);
+    const pen = i === 0 ? penTotal : 0;
+    const eng = cur.reduce((a,p) => a + sal(p,i), 0) + pen;
+    return {Y, cur, exp, eng, pen, cap: caps[i].cap, label: caps[i].label, free: caps[i].cap - eng};
+  });
+  const row = (label, f) => `<tr><td><b>${label}</b></td>${cols.map(c => `<td class="n">${f(c)}</td>`).join("")}</tr>`;
+  $("proj").innerHTML = `<tr><th>Résumé</th>${cols.map(c => `<th class="n">${season(c.Y)}</th>`).join("")}</tr>`
+    + row("Salaire engagé (compte au plafond)", c => M(c.eng))
+    + row("Dont pénalités de drop", c => c.pen ? M(c.pen) : "—")
+    + row("Plafond LNH", c => M(c.cap) + (c.label && c.label !== "officiel" ? ` <span class="tag">${c.label}</span>` : ""))
+    + row("Espace libre", c => `<b class="${c.free>=0?"ok":"bad"}">${M(c.free)}</b>`)
+    + row("Joueurs sous contrat", c => c.cur.length)
+    + row("Expirations en fin de saison", c => `<span title="${esc(c.exp.map(p => p.name).join(", "))}">${c.exp.filter(p => fexp(p) === "UFA").length} UFA · ${c.exp.filter(p => fexp(p) === "RFA").length} RFA</span>`);
+  const unk = ps.filter(p => !p.c).length;
+  $("pnote").textContent = `Pénalités de drop : 80 % du salaire des joueurs de plus de 3 M$, pour la saison en cours seulement. Plafond : celui de la LNH pour chaque saison (annoncé ou estimé ; au-delà des années annoncées, le dernier plafond connu est reporté). Seuls les contrats LNH connus sont reportés sur les saisons futures${unk ? ` (${unk} joueur(s) de cette équipe sans contrat connu : comptés cette saison seulement)` : ""}.`;
+
+  const mine = D.picks[teamId] || [], byYear = {};
+  mine.forEach(k => (byYear[k.year] = byYear[k.year] || []).push(k));
+  $("picks").innerHTML = Object.keys(byYear).sort().map(y =>
+    `<div class="card"><div class="l">${y}</div>${byYear[y].map(k => `<div>Ronde ${k.round}${k.own ? "" : ` <span class="mut">(de ${esc(k.from)})</span>`}</div>`).join("")}</div>`).join("") || '<span class="mut">Aucun choix</span>';
+
+  $("reset").hidden = !gm;
+}
+
+function init(){
+  $("lg").textContent = D.league.name;
+  $("team").innerHTML = D.teams.map(t => `<option value="${t.id}">${esc(t.name)}</option>`).join("");
+  $("opts").innerHTML = '<span>Compter dans le plafond :</span>' + SECTIONS.map(([k,l]) =>
+    `<label><input type="checkbox" data-cnt="${k}" ${counted[k]?"checked":""}> ${l}</label>`).join("");
+  $("team").onchange = e => { teamId = e.target.value; ov = {}; render(); };
+  $("gm").onchange = e => { gm = e.target.checked; if(!gm) ov = {}; render(); };
+  $("sort").onchange = e => { sortBy = e.target.value; render(); };
+  $("reset").onclick = () => { ov = {}; render(); };
+  $("opts").onchange = e => { counted[e.target.dataset.cnt] = e.target.checked; render(); };
+  $("ed").onchange = e => { edit = e.target.checked; render(); };
+  $("sections").onclick = e => { const id = e.target.dataset.ed; if (id) openEdit(id); };
+  $("edbar").onclick = e => {
+    if (e.target.id === "dl") {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([exportCsv()], {type: "text/csv;charset=utf-8"}));
+      a.download = "corrections_site.csv"; a.click();
+    }
+    if (e.target.id === "clr" && confirm("Effacer toutes les modifications de ce navigateur ?")) { edits = {}; applyEdits(); persist(); render(); }
+  };
+  $("sections").onchange = e => {
+    const id = e.target.dataset.id; if(!id) return;
+    const orig = D.teams.find(x => x.id === teamId).players.find(p => p.id === id).status;
+    if(e.target.value === orig) delete ov[id]; else ov[id] = e.target.value;
+    render();
+  };
+  render();
+}
+init();
+</script>
+</body>
+</html>
