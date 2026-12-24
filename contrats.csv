@@ -1,10 +1,8 @@
 ﻿equipe,priorite,joueur,pos,equipe_lnh,statut,salaire,fin_source,exp_source,fin_corrigee,exp_corrigee,salaire_futur,actuel_montant,actuel_fin,actuel_statut,avenir_montant,avenir_fin,avenir_statut,note,id
 (hors ligue),9-Hors ligue,Victor Hedman,D,TBL,,8000000,2029,UFA,,,,,,,,,,ok,01c13
-(hors ligue),9-Hors ligue,Nicolas Roy,F,COL,,3000000,2027,UFA,,,,,,,,,,ok,03c9z
 (hors ligue),9-Hors ligue,Alexandre Texier,F,MTL,,2500000,2028,UFA,,,,,,,,,,ok,04f0v
 (hors ligue),9-Hors ligue,Anton Forsberg,G,LAK,,2250000,2027,UFA,,,,,,,,,,NOUVEAU,02h6c
 (hors ligue),9-Hors ligue,Sam Steel,F,DAL,,2100000,2027,UFA,2031,UFA,3700000,,,,,,,ok,03mn4
-(hors ligue),9-Hors ligue,Jonatan Berggren,F,STL,,2000000,2027,RFA,,,,,,,,,,ok,04pn6
 (hors ligue),9-Hors ligue,Kailer Yamamoto,F,UTA,,1750000,2028,UFA,,,,,,,,,,ok,03yuc
 (hors ligue),9-Hors ligue,Justin Brazeau,F,EDM,,1500000,2027,UFA,,,,,,,,,,ok,048w3
 (hors ligue),9-Hors ligue,Lian Bichsel,D,DAL,,918333,2027,RFA,,,,,,,,,,ok,060hp
@@ -13,6 +11,7 @@
 (hors ligue),9-Hors ligue,Raphael Lavoie,F,VGK,,900000,2027,RFA,,,,,,,,,,ok,04sy0
 (hors ligue),9-Hors ligue,Anton Wahlberg,F,ANA,,893333,,,2028,RFA,,,,,,,,ok,06bab
 (hors ligue),9-Hors ligue,Zachary LHeureux,F,COL,,875000,2028,RFA,,,,,,,,,,,058vh
+(hors ligue),9-Hors ligue,Aleksanteri Kaskimaki,F,STL,,870000,2027,RFA,,,,,,,,,,ok,060jk
 (hors ligue),9-Hors ligue,John St. Ivany,D,WSH,,850000,,,2029,UFA,1180000,,,,,,,ok [contrat en cours saisi : fin 2027],04qzh
 3ptoto,2-À vérifier,Connor McDavid,F,EDM,ACTIVE,12500000,2028,UFA,,,,,,,,,,ok,02un4
 3ptoto,2-À vérifier,Sebastian Aho,F,CAR,ACTIVE,9750000,2032,UFA,,,,,,,,,,ok,03rmx
@@ -37,12 +36,12 @@
 3ptoto,2-À vérifier,Troy Stecher,D,TOR,ACTIVE,1350000,2028,UFA,,,,,,,,,,ok,03m3m
 3ptoto,2-À vérifier,Erik Gustafsson,D,LAK,ACTIVE,1000000,2027,UFA,,,,,,,,,,ok,02nqk
 3ptoto,2-À vérifier,Andrew Peeke,D,UTA,ACTIVE,1000000,2027,UFA,,,,,,,,,,ok,042vk
-3ptoto,2-À vérifier,Lenni Hameenaho,F,NJD,ACTIVE,972500,2028,RFA,,,,,,,,,,ok,066qt
+3ptoto,2-À vérifier,Rutger McGroarty,F,PIT,ACTIVE,950000,2027,RFA,,,,,,,,,,ok,05r1b
 3ptoto,2-À vérifier,Emmitt Finnie,F,DET,ACTIVE,921667,2028,RFA,,,,,,,,,,ok,06cl1
 3ptoto,2-À vérifier,Conor Geekie,F,TBL,INJURED_RESERVE,886666,2027,RFA,,,,,,,,,,ok,05rb9
 3ptoto,2-À vérifier,Dylan Garand,G,NYR,RESERVE,875000,2028,RFA,,,,,,,,,,ok,05lud
 3ptoto,3-Mineures,Radim Mrtka,D,BUF,MINORS,974167,,,2029,RFA,,,,,,,,ok,06pyp
-3ptoto,3-Mineures,Rutger McGroarty,F,PIT,MINORS,950000,2027,RFA,,,,,,,,,,ok,05r1b
+3ptoto,3-Mineures,Lenni Hameenaho,F,NJD,MINORS,972500,2028,RFA,,,,,,,,,,ok,066qt
 3ptoto,3-Mineures,Liam Greentree,F,NYR,MINORS,941667,,,2029,RFA,,,,,,,,ok,06hcy
 3ptoto,3-Mineures,Oliver Moore,F,CHI,MINORS,941667,2027,RFA,2032,UFA,4250000,,,,,,,ok,0644e
 3ptoto,3-Mineures,Braeden Bowman,F,VGK,MINORS,912500,2027,RFA,2033,UFA,3400000,,,,,,,ok,06c72
@@ -73,6 +72,7 @@ Bigtony91,2-À vérifier,Pyotr Kochetkov,G,CAR,ACTIVE,2000000,2027,UFA,2029,UFA,
 Bigtony91,2-À vérifier,Roger McQueen,F,ANA,ACTIVE,1075000,2029,RFA,,,,,,,,,,ok,06imm
 Bigtony91,2-À vérifier,Macklin Celebrini,F,SJS,ACTIVE,975000,2027,RFA,2032,UFA,18800000,,,,,,,ok,05w9c
 Bigtony91,2-À vérifier,Zeev Buium,D,VAN,INJURED_RESERVE,966667,2027,RFA,2035,UFA,9380000,,,,,,,ok,06bmb
+Bigtony91,2-À vérifier,Drew Commesso,G,CHI,ACTIVE,875000,2028,RFA,,,,,,,,,,NOUVEAU,05k7t
 Bigtony91,3-Mineures,Trey Augustine,G,DET,MINORS,1075000,,,2029,RFA,,,,,,,,ok,068yu
 Bigtony91,3-Mineures,Viggo Bjorck,F,WPG,MINORS,1075000,2029,RFA,,,,,,,,,,ok,06lok
 Bigtony91,3-Mineures,Jake OBrien,F,SEA,MINORS,974167,2029,RFA,,,,,,,,,,ok,06nkc
@@ -160,13 +160,13 @@ Dubé,2-À vérifier,Brad Marchand,F,FLA,ACTIVE,5250000,2031,UFA,,,,,,,,,,ok,004
 Dubé,2-À vérifier,Karel Vejmelka,G,UTA,ACTIVE,4750000,2030,UFA,,,,,,,,,,ok,03rih
 Dubé,2-À vérifier,Jack Quinn,F,BUF,ACTIVE,3375000,2027,RFA,,,,,,,,,,ok,05g42
 Dubé,2-À vérifier,Kaedan Korczak,D,PIT,ACTIVE,3250000,2030,UFA,,,,,,,,,,ok,04zox
-Dubé,2-À vérifier,Chris Kreider,F,MTL,ACTIVE,2150000,2027,UFA,,,,,,,,,,ok,01f5z
+Dubé,2-À vérifier,Chris Kreider,F,MTL,RESERVE,2150000,2027,UFA,,,,,,,,,,ok,01f5z
 Dubé,2-À vérifier,Akira Schmid,G,FLA,RESERVE,2000000,2028,UFA,,,,,,,,,,ok,04r01
 Dubé,2-À vérifier,Jake Allen,G,NJD,ACTIVE,1800000,2030,UFA,,,,,,,,,,ok,016kv
 Dubé,2-À vérifier,Wyatt Kaiser,D,CHI,ACTIVE,1700000,2027,RFA,,,,,,,,,,ok,05lu9
 Dubé,2-À vérifier,James Hagens,F,BOS,ACTIVE,986250,2029,RFA,2028,,,,,,,,,ok,06ag2
 Dubé,2-À vérifier,Matvei Michkov,F,PHI,INJURED_RESERVE,950000,2027,RFA,,,,,,,,,,ok,05gvo
-Dubé,2-À vérifier,Sam Rinzel,D,CHI,RESERVE,941667,2027,RFA,,,,,,,,,,ok,05yms
+Dubé,2-À vérifier,Sam Rinzel,D,CHI,ACTIVE,941667,2027,RFA,,,,,,,,,,ok,05yms
 Dubé,2-À vérifier,Denver Barkey,F,PHI,ACTIVE,925833,2027,RFA,2028,,,,,,,,,ok,06bao
 Dubé,2-À vérifier,Tyler Tucker,D,STL,ACTIVE,925000,2027,UFA,,,,,,,,,,ok,04r1c
 Dubé,2-À vérifier,Jonathan Lekkerimaki,F,VAN,ACTIVE,918333,2027,RFA,,,,,,,,,,ok,05xcm
@@ -220,6 +220,7 @@ Kofer,3-Mineures,Cole Reschny,F,CGY,MINORS,775000,,,,,,,,,,,,ok,06jhe
 Kofer,3-Mineures,Yegor Surin,F,NSH,MINORS,775000,,,,,,,,,,,,ok,06loc
 Kofer,3-Mineures,Jackson Smith,D,CBJ,MINORS,775000,,,,,,,,,,,,ok,06nke
 Kofer,3-Mineures,Maddox Dagenais,F,STL,MINORS,775000,,,,,,,,,,,,ok,06rnr
+Larouche9,1-À compléter,Quinn Finley,F,NYI,ACTIVE,980000,,,,,,,,,,,,NOUVEAU,060ja
 Larouche9,1-À compléter,Cam Talbot,G,CBJ,ACTIVE,950000,,,2027,UFA,,,,,,,,ok,01t68
 Larouche9,2-À vérifier,Leon Draisaitl,F,EDM,RESERVE,14000000,2033,UFA,,,,,,,,,,ok,02yjl
 Larouche9,2-À vérifier,Evan Bouchard,D,EDM,ACTIVE,10500000,2029,UFA,,,,,,,,,,ok,04lc0
@@ -273,6 +274,7 @@ Marco,2-À vérifier,Zach Hyman,F,EDM,INJURED_RESERVE,5500000,2028,UFA,,,,,,,,,,
 Marco,2-À vérifier,Bryan Rust,F,PIT,ACTIVE,5125000,2028,UFA,,,,,,,,,,ok,01zvp
 Marco,2-À vérifier,Anton Lundell,F,FLA,ACTIVE,5000000,2030,UFA,,,,,,,,,,ok,04yqp
 Marco,2-À vérifier,Mattias Ekholm,D,EDM,ACTIVE,4000000,2029,UFA,,,,,,,,,,ok,024lv
+Marco,2-À vérifier,Nicolas Roy,F,COL,ACTIVE,3000000,2027,UFA,,,,,,,,,,NOUVEAU,03c9z
 Marco,2-À vérifier,Matias Maccelli,F,NYI,ACTIVE,2250000,2027,RFA,,,,,,,,,,ok,051u2
 Marco,2-À vérifier,Jesper Wallstedt,G,MIN,ACTIVE,2200000,2027,RFA,,,,,,,,,,ok,04yg5
 Marco,2-À vérifier,Ryan Winterton,F,SEA,ACTIVE,1125000,2028,RFA,,,,,,,,,,ok,05tuj
@@ -281,7 +283,6 @@ Marco,2-À vérifier,Tom Willander,D,VAN,RESERVE,972500,2028,RFA,,,,,,,,,,ok,06a
 Marco,2-À vérifier,Will Smith,F,SJS,ACTIVE,950000,2027,RFA,,,,,,,,,,ok,0644b
 Marco,2-À vérifier,Ivan Miroshnichenko,F,WSH,ACTIVE,925000,2027,RFA,2028,,,,,,,,,ok,05r2y
 Marco,2-À vérifier,Maxwell Crozier,D,TBL,ACTIVE,875000,2028,UFA,,,,,,,,,,ok,051ug
-Marco,2-À vérifier,Aleksanteri Kaskimaki,F,STL,ACTIVE,870000,2027,RFA,,,,,,,,,,ok,060jk
 Marco,2-À vérifier,Matthew Poitras,F,BOS,ACTIVE,850000,2027,RFA,,,,,,,,,,ok,05ymq
 Marco,3-Mineures,Ben Danford,D,TOR,MINORS,936056,,,2029,RFA,,,,,,,,ok,06mb8
 Marco,3-Mineures,Harrison Brunicke,D,PIT,MINORS,929166,,,2029,RFA,,,,,,,,ok,06lvc
@@ -340,7 +341,7 @@ PapaLoup,2-À vérifier,Sam Malinski,D,COL,ACTIVE,4750000,2030,UFA,,,,,,,,,,ok,0
 PapaLoup,2-À vérifier,Joel Hofer,G,STL,RESERVE,3400000,2027,RFA,,,,,,,,,,ok,04qzc
 PapaLoup,2-À vérifier,Yaroslav Askarov,G,SJS,INJURED_RESERVE,2000000,2027,RFA,,,,,,,,,,ok,0529k
 PapaLoup,2-À vérifier,Leevi Merilainen,G,VAN,ACTIVE,1100000,2027,RFA,,,,,,,,,,ok,05oxl
-PapaLoup,2-À vérifier,Michael Misa,F,SJS,ACTIVE,986250,2028,RFA,,,,,,,,,,ok,061im
+PapaLoup,2-À vérifier,Michael Misa,F,SJS,INJURED_RESERVE,986250,2028,RFA,,,,,,,,,,ok,061im
 PapaLoup,2-À vérifier,Ryan Greene,F,CHI,ACTIVE,950000,2027,RFA,,,,,,,,,,ok,05ww8
 PapaLoup,2-À vérifier,Justin Hryckowian,F,DAL,ACTIVE,950000,2028,UFA,,,,,,,,,,ok,067y1
 PapaLoup,2-À vérifier,Sam OReilly,F,TBL,ACTIVE,936056,2027,RFA,2029,,,,,,,,,ok,06kr3
@@ -412,6 +413,7 @@ SkywalkerI91I,2-À vérifier,Mackie Samoskevich,F,SEA,INJURED_RESERVE,3850000,20
 SkywalkerI91I,2-À vérifier,Olen Zellweger,D,BUF,ACTIVE,3100000,2029,RFA,,,,,,,,,,ok,05tas
 SkywalkerI91I,2-À vérifier,Alex Nedeljkovic,G,SJS,ACTIVE,3000000,2028,UFA,,,,,,,,,,NOUVEAU,039sy
 SkywalkerI91I,2-À vérifier,Frederick Gaudreau,F,SEA,ACTIVE,2100000,2028,UFA,,,,,,,,,,ok,03kng
+SkywalkerI91I,2-À vérifier,Jonatan Berggren,F,STL,RESERVE,2000000,2027,RFA,,,,,,,,,,NOUVEAU,04pn6
 SkywalkerI91I,2-À vérifier,Kevin Korchinski,D,CHI,RESERVE,1325000,2028,RFA,,,,,,,,,,ok,05ymp
 SkywalkerI91I,2-À vérifier,Drew Helleson,D,ANA,ACTIVE,1100000,2027,RFA,,,,,,,,,,ok,04zp2
 SkywalkerI91I,2-À vérifier,Danila Yurov,F,MIN,ACTIVE,972500,2027,RFA,2028,,,,,,,,,ok,05rjg
@@ -468,9 +470,9 @@ TEAM MAS,3-Mineures,Xavier Villeneuve,D,CHI,MINORS,775000,,,,,,,,,,,,ok,070fr
 TEAM MAS,3-Mineures,Tommy Bleyl,D,NSH,MINORS,775000,,,,,,,,,,,,ok,074v1
 Touta,2-À vérifier,Mitch Marner,F,VGK,ACTIVE,12000000,2033,UFA,,,,,,,,,,ok,03jvu
 Touta,2-À vérifier,Elias Pettersson,F,VAN,INJURED_RESERVE,11600000,2032,UFA,,,,,,,,,,ok,048x9
-Touta,2-À vérifier,Brayden Point,F,TBL,ACTIVE,9500000,2030,UFA,,,,,,,,,,ok,03e1m
+Touta,2-À vérifier,Brayden Point,F,TBL,RESERVE,9500000,2030,UFA,,,,,,,,,,ok,03e1m
 Touta,2-À vérifier,Luke Hughes,D,NJD,ACTIVE,9000000,2032,UFA,,,,,,,,,,ok,04ymn
-Touta,2-À vérifier,Cale Makar,D,COL,RESERVE,9000000,2027,UFA,2035,UFA,20400000,,,,,,,ok,04alw
+Touta,2-À vérifier,Cale Makar,D,COL,ACTIVE,9000000,2027,UFA,2035,UFA,20400000,,,,,,,ok,04alw
 Touta,2-À vérifier,Moritz Seider,D,DET,ACTIVE,8550000,2031,UFA,,,,,,,,,,,04zb4
 Touta,2-À vérifier,Jake Sanderson,D,OTT,ACTIVE,8050000,2028,RFA,2032,UFA,,,,,,,,ok,059e0
 Touta,2-À vérifier,Jack Hughes,F,NJD,ACTIVE,8000000,2030,UFA,,,,,,,,,,,04bdb
@@ -478,17 +480,17 @@ Touta,2-À vérifier,Juraj Slafkovsky,F,MTL,ACTIVE,7600000,2032,UFA,2033,,,,,,,,
 Touta,2-À vérifier,Dylan Guenther,F,UTA,ACTIVE,7142875,2033,UFA,,,,,,,,,,ok,04o0h
 Touta,2-À vérifier,Lukas Dostal,G,ANA,RESERVE,6500000,2030,UFA,,,,,,,,,,ok,04qyv
 Touta,2-À vérifier,Cole Perfetti,F,WPG,ACTIVE,6000000,2031,UFA,,,,,,,,,,,04uql
-Touta,2-À vérifier,Jet Greaves,G,CBJ,ACTIVE,5000000,2029,UFA,,,,,,,,,,,05xct
 Touta,2-À vérifier,Kaapo Kakko,F,SEA,ACTIVE,4525000,2028,UFA,,,,,,,,,,,04mto
 Touta,2-À vérifier,John Tavares,F,TOR,ACTIVE,4389280,2029,UFA,,,,,,,,,,,01c12
 Touta,2-À vérifier,Simon Holmstrom,F,NYI,ACTIVE,3625000,2027,RFA,,,,,,,,,,,04yeb
-Touta,2-À vérifier,Scott Wedgewood,G,COL,RESERVE,2500000,2027,UFA,,,,,,,,,,,01zs1
+Touta,2-À vérifier,Scott Wedgewood,G,COL,ACTIVE,2500000,2027,UFA,,,,,,,,,,,01zs1
 Touta,2-À vérifier,Kent Johnson,F,CBJ,ACTIVE,1800000,2027,RFA,,,,,,,,,,,05gda
 Touta,2-À vérifier,Nils Lundkvist,D,DAL,ACTIVE,1750000,2028,UFA,,,,,,,,,,,04qvi
-Touta,2-À vérifier,Maxim Shabanov,F,MIN,ACTIVE,1600000,2027,RFA,,,,,,,,,,,06imq
 Touta,2-À vérifier,Benjamin Kindel,F,PIT,ACTIVE,986250,2028,RFA,,,,,,,,,,ok,06snb
 Touta,2-À vérifier,Oliver Kapanen,F,MTL,ACTIVE,942500,2027,RFA,,,,,,,,,,,05tcz
 Touta,2-À vérifier,Colten Ellis,G,BUF,ACTIVE,850000,2027,RFA,,,,,,,,,,,04mjq
+Touta,3-Mineures,Jet Greaves,G,CBJ,MINORS,5000000,2029,UFA,,,,,,,,,,,05xct
+Touta,3-Mineures,Maxim Shabanov,F,MIN,MINORS,1600000,2027,RFA,,,,,,,,,,,06imq
 Touta,3-Mineures,Artyom Levshunov,D,CHI,MINORS,975000,2027,RFA,,,,,,,,,,,06axy
 Touta,3-Mineures,Alex Bump,F,PHI,MINORS,972500,,,2028,RFA,,,,,,,,,060pq
 Touta,3-Mineures,Matthew Wood,F,SEA,MINORS,950000,2028,RFA,2027,,,,,,,,,,065d1
