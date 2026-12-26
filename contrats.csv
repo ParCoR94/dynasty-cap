@@ -1,5 +1,6 @@
 ﻿equipe,priorite,joueur,pos,equipe_lnh,statut,salaire,fin_source,exp_source,fin_corrigee,exp_corrigee,salaire_futur,actuel_montant,actuel_fin,actuel_statut,avenir_montant,avenir_fin,avenir_statut,note,id
 (hors ligue),9-Hors ligue,Victor Hedman,D,TBL,,8000000,2029,UFA,,,,,,,,,,ok,01c13
+(hors ligue),9-Hors ligue,Michael Amadio,F,OTT,,2600000,2027,UFA,,,,,,,,,,ok,03ebr
 (hors ligue),9-Hors ligue,Alexandre Texier,F,MTL,,2500000,2028,UFA,,,,,,,,,,ok,04f0v
 (hors ligue),9-Hors ligue,Anton Forsberg,G,LAK,,2250000,2027,UFA,,,,,,,,,,NOUVEAU,02h6c
 (hors ligue),9-Hors ligue,Sam Steel,F,DAL,,2100000,2027,UFA,2031,UFA,3700000,,,,,,,ok,03mn4
@@ -240,7 +241,6 @@ Larouche9,2-À vérifier,Alex Laferriere,F,LAK,ACTIVE,4100000,2028,RFA,,,,,,,,,,
 Larouche9,2-À vérifier,Joonas Korpisalo,G,NYR,ACTIVE,4000000,2028,UFA,,,,,,,,,,ok,02npn
 Larouche9,2-À vérifier,Sean Walker,D,CAR,ACTIVE,3625000,2029,UFA,,,,,,,,,,ok,04kyn
 Larouche9,2-À vérifier,Taylor Hall,F,CAR,ACTIVE,3166667,2028,UFA,,,,,,,,,,ok,01lkz
-Larouche9,2-À vérifier,Michael Amadio,F,OTT,ACTIVE,2600000,2027,UFA,,,,,,,,,,ok,03ebr
 Larouche9,2-À vérifier,Carter Hart,G,VGK,ACTIVE,2000000,2027,UFA,,,,,,,,,,ok,03ynu
 Larouche9,2-À vérifier,Justin Barron,D,STL,ACTIVE,1575000,2027,RFA,,,,,,,,,,ok,051z1
 Larouche9,2-À vérifier,Zayne Parekh,D,CGY,ACTIVE,953750,2028,RFA,,,,,,,,,,ok,06hco
